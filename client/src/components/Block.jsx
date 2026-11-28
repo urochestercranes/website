@@ -43,6 +43,7 @@ function Block({type, content}) {
             break;
         case "slidinggallery" :
             element = <SlidingGallery content={content}/>;
+            return element;
             break;
         default :
             element = null;
