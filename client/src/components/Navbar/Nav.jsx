@@ -31,7 +31,10 @@ function Navbar() {
           <NavLink to="/about">About</NavLink>
         </li>
         <li>
-          <NavLink to="/home3">Page 3</NavLink>
+          <NavLink to="/events-and-photos">Events and Photos</NavLink>
+        </li>
+        <li>
+          <NavLink to="/b4c">Bald for a Cause</NavLink>
         </li>
       </ul>
     </nav>

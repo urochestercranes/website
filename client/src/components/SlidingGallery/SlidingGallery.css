@@ -1,0 +1,136 @@
+.gallery-block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    margin: 3rem auto;
+    background-color: white;
+    border-top: 16px solid var(--meliora-blue);
+    border-radius: 16px;
+    color: var(--ur-navy);
+    width: 70%;
+}
+
+.gallery-row{
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    width: 100%
+}
+
+.gallery-h2{
+    font-size: 3rem;
+    margin-top: 0rem;
+    margin-bottom: .1rem;
+    padding: 0rem;
+}
+
+.gallery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.viewport {
+  width: 600px;
+  height: 400px;
+  overflow: hidden; /* hides other images */
+  border-radius: 8px;
+}
+
+.track {
+  display: flex;
+  transition: transform 0.4s ease-in-out; /* smooth slide */
+}
+
+.track img {
+  width: 600px;
+  height: auto;
+  object-fit: cover;
+  flex-shrink: 0; /* prevents images from shrinking */
+}
+
+.button-left {
+    font-size: 24px;
+    padding: 10px;
+    cursor: pointer;
+    background: transparent;
+    color:black;
+    right: 50px;
+}
+
+
+.button-right {
+    font-size: 24px;
+    padding: 10px;
+    cursor: pointer;
+    background: transparent;
+    color:black;
+    left: 50px;
+}
+
+.button-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.big-button {
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+  border: 1px solid #ccc;
+  border-radius: 16px 16px 16px 16px;    
+  background-color: var(--ur-navy);
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.big-button:hover {
+  background-color: var(--meliora-blue);
+  color: white;
+}
+
+@media (max-width: 1040px) {
+    .gallery-h1{
+        font-size: 2rem;
+        text-align: center;
+    }
+    .track img {
+        width: 450px;
+        height: auto;
+        object-fit: cover;
+        flex-shrink: 0; /* prevents images from shrinking */
+    }
+    .viewport {
+        width: 450px;
+        height: 301px;
+        overflow: hidden; /* hides other images */
+    }
+
+    .gallery-block {
+        width: 90%;
+    }
+}
+
+@media (max-width: 600px) {
+    .track img {
+        width: 350px;
+        height: auto;
+        object-fit: cover;
+        flex-shrink: 0; /* prevents images from shrinking */
+    }
+    .viewport {
+        width: 350px;
+        height: 234px;
+        overflow: hidden; /* hides other images */
+    }
+
+}

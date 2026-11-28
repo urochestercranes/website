@@ -1,0 +1,88 @@
+.events-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.event-row {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 16px;
+}
+
+.event-row-item {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    background-color: var(--cranes-mauve);
+    color: var(--cranes-winter-cream);
+    padding: 0px 0px;
+    border-radius: 16px;
+    transition: flex-grow 0.2s ease, transform 0.2s ease;
+    height: 330px;
+    cursor: pointer;
+    overflow-y: scroll;
+}
+
+.event-row-item a {
+    display: inline-block;
+    font-size: 1.3rem;
+    margin-left: 20px;
+    background-color: var(--cranes-blue-chill);
+    color: var(--cranes-winter-cream);
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: transform 0.2s ease;
+}
+
+.event-row-item a:hover {
+    transform: scale(1.03);
+}
+
+.event-row-item:hover {
+    transform: scale(1.03);
+}
+
+.event-row-item h3 {
+    margin-left: 20px;
+}
+
+.event-row-item.expanded {
+    flex-direction: row;
+    gap: 20px;
+    padding: 20px;
+    cursor: default;
+}
+
+.event-row-item.expanded:hover {
+    transform: scale(1);
+}
+
+.event-row-item.collapsed {
+    flex-grow: 0;
+}
+
+.event-row-item img {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+}
+
+.event-row-item.expanded img {
+    flex: none;
+    width: 30%;
+    align-self: stretch;
+    height: auto;
+}
+
+.event-row-item.placeholder {
+    visibility: hidden;
+    pointer-events: none;
+}

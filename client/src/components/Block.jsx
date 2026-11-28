@@ -5,6 +5,11 @@ import Grid from "./Grid/Grid"
 import List from "./List/List"
 import Image from "./Image/Image"
 import Content from "./Content/Content"
+import Timeline from "./Timeline/Timeline"
+import PeopleGrid from "./PeopleGrid/PeopleGrid"
+import EventsGrid from "./EventsGrid/EventsGrid"
+import PhotosGrid from "./PhotosGrid/PhotosGrid"
+import SlidingGallery from "./SlidingGallery/SlidingGallery";
 
 function Block({type, content}) {
     let element = <></>;
@@ -23,6 +28,21 @@ function Block({type, content}) {
             break;
         case "content" :
             element = <Content content={content}/>;
+            break;
+        case "timeline" :
+            element = <Timeline content={content}/>;
+            break;
+        case "peoplegrid" :
+            element= <PeopleGrid content={content}/>;
+            break;
+        case "eventsgrid" :
+            element=<EventsGrid content={content}/>;
+            break;
+        case "photosgrid" : 
+            element = <PhotosGrid content={content}/>;
+            break;
+        case "slidinggallery" :
+            element = <SlidingGallery content={content}/>;
             break;
         default :
             element = null;
