@@ -10,6 +10,7 @@ import PeopleGrid from "./PeopleGrid/PeopleGrid"
 import EventsGrid from "./EventsGrid/EventsGrid"
 import PhotosGrid from "./PhotosGrid/PhotosGrid"
 import SlidingGallery from "./SlidingGallery/SlidingGallery";
+import Calendar from "./Calendar/Calendar";
 
 function Block({type, content}) {
     let element = <></>;
@@ -44,6 +45,8 @@ function Block({type, content}) {
         case "slidinggallery" :
             element = <SlidingGallery content={content}/>;
             return element;
+        case "calendar":
+            element = <Calendar content = {content}/>;
             break;
         default :
             element = null;

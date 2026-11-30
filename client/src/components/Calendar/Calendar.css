@@ -1,0 +1,79 @@
+.calendar-display{
+    display: grid;
+    gap: 0px;
+    border: 2px solid var(--cranes-dark-grey);
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-day{
+    border: 1px solid var(--cranes-dark-grey);
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.calendar-day-event{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--cranes-classic-bronze);
+    color: var(--cranes-subtle-white);
+    justify-self: end;
+    font-size: 110%;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 300ms ease;
+  z-index: 1000;
+}
+
+.popup-overlay.show {
+    background: rgba(0, 0, 0, 0.6)
+}
+
+.popup-content {
+  background: var(--cranes-winter-cream);
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  border-radius: 8px;
+  position: relative;
+  text-align: center;
+  color: black;
+  transform: scale(0.9);
+  opacity: 0;
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+
+.popup-content.show{
+    transform: scale(1);
+    opacity: 1;
+}
+
+.popup-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: black;
+}

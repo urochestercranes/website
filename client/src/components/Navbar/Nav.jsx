@@ -36,6 +36,9 @@ function Navbar() {
         <li>
           <NavLink to="/b4c">Bald for a Cause</NavLink>
         </li>
+        <li>
+          <NavLink to="/currentupdates">Current Updates</NavLink>
+        </li>
       </ul>
     </nav>
   );

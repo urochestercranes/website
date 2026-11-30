@@ -51,7 +51,6 @@ function App() {
       fetchFooter();
     }, [])
 
-    console.log(loading);
     if (loading > 0) return <Loading/>;
     if (error) return <p>Error: {error}</p>;
 
