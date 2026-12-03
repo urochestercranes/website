@@ -1,0 +1,35 @@
+.resources-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.resource {
+    width: 100%;
+    background-color: var(--cream-contrast);
+    border-radius: 16px;
+    cursor: pointer;
+    padding: 10px;
+    margin-bottom: 2rem;
+}
+
+.arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+.resource.open .arrow {
+    transform: rotate(90deg);
+}
+
+.resource-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+}
+.resource.open .resource-body {
+    grid-template-rows: 1fr;
+}
+
+.resource-body-inner {
+    overflow: hidden;
+    min-height: 0;
+}

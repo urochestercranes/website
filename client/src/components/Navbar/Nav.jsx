@@ -39,6 +39,9 @@ function Navbar() {
         <li>
           <NavLink to="/currentupdates">Current Updates</NavLink>
         </li>
+        <li>
+          <NavLink to="/resources">Resources</NavLink>
+        </li>
       </ul>
     </nav>
   );

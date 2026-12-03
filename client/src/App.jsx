@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Page from "./pages/Page"
+import Admin from "./pages/Admin/Admin"
 import Navbar from "./components/Navbar/Nav"
 import Footer from "./components/Footer/Footer"
 import Loading from "./components/Loading/Loading"
@@ -64,6 +65,7 @@ function App() {
               return <Route path={page.path} element={<Page page={page}/>}></Route>
             }
           )}
+          <Route path="/admin" element={<Admin/>}/>
         </Routes>
         <Footer content={footer}/>
       </BrowserRouter>

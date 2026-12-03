@@ -11,6 +11,8 @@ import EventsGrid from "./EventsGrid/EventsGrid"
 import PhotosGrid from "./PhotosGrid/PhotosGrid"
 import SlidingGallery from "./SlidingGallery/SlidingGallery";
 import Calendar from "./Calendar/Calendar";
+import Blog from "./Blog/Blog";
+import Resources from "./Resources/Resources";
 
 function Block({type, content}) {
     let element = <></>;
@@ -47,6 +49,12 @@ function Block({type, content}) {
             return element;
         case "calendar":
             element = <Calendar content = {content}/>;
+            break;
+        case "blog":
+            element = <Blog content={content}/>
+            break;
+        case "resources":
+            element = <Resources content = {content}/>;
             break;
         default :
             element = null;

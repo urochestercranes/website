@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev" : "cd client && npm run build && cd - && netlify dev"
+    "dev": "cd client && npm run build && cd - && netlify dev"
   },
   "repository": {
     "type": "git",
