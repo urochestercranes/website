@@ -1,12 +1,27 @@
 import { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Page from "./pages/Page"
 import Admin from "./pages/Admin/Admin"
 import Navbar from "./components/Navbar/Nav"
 import Footer from "./components/Footer/Footer"
 import Loading from "./components/Loading/Loading"
+import LoginPage from "./pages/Admin/LoginPage"
 import './App.css'
+
+function RequireAdmin({ children }) {
+  const [status, setStatus] = useState('loading');
+
+  useEffect(() => {
+    fetch('/api/me', { credentials: 'include' })
+      .then(r => setStatus(r.ok ? 'authed' : 'denied'))
+      .catch(() => setStatus('denied'));
+  }, []);
+
+  if (status === 'loading') return <p>Loading…</p>;
+  if (status === 'denied') return <Navigate to="/login" replace />;
+  return children;
+}
 
 function App() {
   const [pages, setPages] = useState([]);
@@ -66,7 +81,8 @@ function App() {
               return <Route path={page.path} element={<Page page={page}/>}></Route>
             }
           )}
-          <Route path="/admin" element={<Admin/>}/>
+          <Route path="/login" element={<LoginPage></LoginPage>}/>
+          <Route path="/admin" element={<RequireAdmin><Admin/></RequireAdmin>}/>
         </Routes>
         <Footer content={footer}/>
       </BrowserRouter>
