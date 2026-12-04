@@ -1,0 +1,354 @@
+
+
+.admin-page-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--cranes-blue-chill);
+}
+
+.page-option {
+  padding: 8px 18px;
+  background: #fff;
+  border: var(--admin-border);
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--admin-transition), color var(--admin-transition),
+    border-color var(--admin-transition);
+}
+
+.page-option h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #000;
+}
+
+.page-option:hover {
+  background: var(--cream-contrast);
+  border-color: var(--cranes-blue-chill);
+}
+
+.page-option.selected {
+  background: var(--cranes-blue-chill);
+  border-color: var(--cranes-blue-chill);
+}
+
+.page-option.selected h3 {
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Page editing area
+   -------------------------------------------------------------------------- */
+
+.page-modifier-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Page title input */
+.page-modifier-container > input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #000;
+  background: #fff;
+  border: var(--admin-border);
+  border-radius: var(--admin-radius);
+}
+
+/* --------------------------------------------------------------------------
+   Document editor: top-level blocks look like cards
+   -------------------------------------------------------------------------- */
+
+.page-modifier-container > .document-editor-container {
+  background: #fff;
+  border: var(--admin-border);
+  border-top: 4px solid var(--cranes-classic-bronze);
+  border-radius: var(--admin-radius);
+  padding: 20px;
+}
+
+.document-editor-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #000;
+}
+
+/* Block heading */
+.page-modifier-container > .document-editor-container > h4 {
+  margin: 0 0 4px;
+  padding-bottom: 10px;
+  font-size: 1.15rem;
+  color: #000;
+  border-bottom: var(--admin-border);
+}
+
+/* Nested objects: indented with a guide line instead of another card */
+.document-editor-container .document-editor-container {
+  padding-left: 14px;
+  border-left: 3px solid var(--cranes-mauve);
+  gap: 12px;
+}
+
+.document-editor-container .document-editor-container > h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+  color: #000;
+}
+
+/* --------------------------------------------------------------------------
+   Fields
+   -------------------------------------------------------------------------- */
+
+.document-editor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.document-editor-field h5 {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: capitalize;
+  color: #000;
+}
+
+.document-editor-field input[type="text"],
+.document-editor-field input[type="number"],
+.document-editor-field input[type="date"],
+.document-editor-field input:not([type]),
+.document-editor-field textarea,
+.array-primitive-item input {
+  width: 100%;
+  padding: 9px 11px;
+  font: inherit;
+  color: #000;
+  background: #fff;
+  border: var(--admin-border);
+  border-radius: 6px;
+  transition: border-color var(--admin-transition), box-shadow var(--admin-transition);
+}
+
+.document-editor-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Checkbox: label stays on top, box is larger and easy to click */
+.document-editor-field input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--cranes-blue-chill);
+  cursor: pointer;
+}
+
+/* Focus states (important for usability) */
+.page-modifier-container input:focus,
+.document-editor-field textarea:focus {
+  outline: none;
+  border-color: var(--cranes-blue-chill);
+  box-shadow: 0 0 0 3px rgba(7, 68, 70, 0.2);
+}
+
+.page-modifier-container input:hover,
+.document-editor-field textarea:hover {
+  border-color: rgba(0, 0, 0, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Collections (arrays)
+   -------------------------------------------------------------------------- */
+
+.document-editor-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--cranes-winter-cream);
+  border: var(--admin-border);
+  border-radius: var(--admin-radius);
+}
+
+.document-editor-row > h4 {
+  margin: 0 0 2px;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+  color: #000;
+}
+
+/* Primitive items (strings / numbers) */
+.array-primitive-item {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.array-primitive-item input {
+  flex: 1;
+}
+
+/* Collapsible object items */
+.array-dropdown {
+  background: #fff;
+  border: var(--admin-border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.array-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--admin-transition);
+}
+
+.array-dropdown-header:hover {
+  background: var(--cream-contrast);
+}
+
+.array-dropdown-header strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #000;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.array-dropdown-body {
+  padding: 14px;
+  border-top: var(--admin-border);
+  background: #fff;
+  animation: admin-fade-in 0.15s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Trash icons (react-icons render as <svg>)
+   -------------------------------------------------------------------------- */
+
+.array-primitive-item svg,
+.array-dropdown-header svg {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  color: #000;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background var(--admin-transition), color var(--admin-transition);
+}
+
+.array-primitive-item svg:hover,
+.array-dropdown-header svg:hover {
+  background: var(--cranes-mauve);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+/* "+ Add ..." buttons */
+.document-editor-row > button {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cranes-blue-chill);
+  background: transparent;
+  border: 2px dashed var(--cranes-blue-chill);
+  border-radius: 6px;
+  transition: background var(--admin-transition), color var(--admin-transition);
+}
+
+.document-editor-row > button:hover {
+  background: var(--cranes-blue-chill);
+  color: #fff;
+  border-style: solid;
+}
+
+/* Save button: always visible in the bottom-right corner */
+.admin-save-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+  padding: 14px 36px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--cranes-blue-chill);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: background var(--admin-transition), transform var(--admin-transition);
+}
+
+.admin-save-button:hover:not(:disabled) {
+  background: var(--cranes-classic-bronze);
+  transform: translateY(-1px);
+}
+
+.admin-save-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.admin-save-button:disabled {
+  background: var(--cranes-dark-grey);
+  opacity: 0.7;
+  cursor: wait;
+}
+
+button:focus-visible,
+.page-option:focus-visible {
+  outline: 3px solid var(--cranes-classic-bronze);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Animation + responsive
+   -------------------------------------------------------------------------- */
+
+@keyframes admin-fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .page:has(.admin-page-selector) {
+    padding: 16px 12px 100px;
+  }
+
+  .page-modifier-container > .document-editor-container {
+    padding: 14px;
+  }
+
+  .admin-save-button {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+}

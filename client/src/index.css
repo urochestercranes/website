@@ -10,6 +10,10 @@
   --cranes-mauve: #bd7e89;
   --cream-contrast: #e4eefc;
 
+  --admin-radius: 8px;
+  --admin-border: 1px solid rgba(0, 0, 0, 0.15);
+  --admin-transition: 0.15s ease;
+
   font-family: "Montserrat", sans-serif;
   background: var(--cranes-winter-cream);
   color: black;

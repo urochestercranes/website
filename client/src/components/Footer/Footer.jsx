@@ -1,4 +1,6 @@
 import "./Footer.css"
+import { NavLink } from "react-router-dom";
+
 import List from "../List/List"
 
 function Footer({content}) {
@@ -22,6 +24,8 @@ function Footer({content}) {
                     <List content={content.contactItems} inverted={true} ></List>
                 </div>
             </div>
+
+            <NavLink className="admin-button" to="/admin">Admin</NavLink>
         </footer>
     )
 }

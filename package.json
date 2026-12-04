@@ -21,7 +21,8 @@
   "homepage": "https://github.com/urochestercranes/website#readme",
   "dependencies": {
     "dotenv": "^17.4.2",
-    "mongodb": "^7.6.0"
+    "mongodb": "^7.6.0",
+    "react-icons": "^5.7.0"
   },
   "devDependencies": {
     "netlify-cli": "^27.4.1"
