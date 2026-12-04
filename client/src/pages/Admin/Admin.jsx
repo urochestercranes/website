@@ -106,16 +106,6 @@ function Admin() {
                 {blocks.map((block, index) => {
                     return(<DocumentEditor key={index} document={block} setDocument={(key, value) => setBlocks(prev => prev.map((b, i) => (i === index ? { ...b, [key]: value } : b)))} schema={schemas[block.type]}></DocumentEditor>)
                 })}
-                
-                {/*
-                *   we know each page has a title and blocks
-                *   so we can set a title modifier here
-                *   and a map from each block in the blocks array to documenteditor, also containing the full schema (w/ sub-schemas) for each block
-                *   the pass of sub-schema ensures that adding new elements to arrays in blocks doesn't miss a schema
-                *   within each block, need to render name and content --> string and object
-                * 
-                * 
-                */}
             </div>
 
             <button className="admin-save-button" disabled={buttonText === "Loading..."} onClick={() => admin_save_button_pressed()}>{buttonText}</button>
