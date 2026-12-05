@@ -4,6 +4,22 @@ import DocumentEditor from "./DocumentEditor";
 
 import "./Admin.css"
 
+const BLOCK_NAMES = {
+  hero: "Hero",
+  grid: "Grid",
+  list: "List",
+  image: "Image",
+  content: "Text Block",
+  timeline: "Timeline",
+  peoplegrid: "Team Member Grid",
+  eventsgrid: "Events Grid",
+  photosgrid: "Photos Grid",
+  slidinggallery: "Sliding Gallery",
+  calendar: "Calendar",
+  blog: "Blog",
+  resources: "Resources",
+};
+
 function Admin() {
 
     const [schemas, setSchemas] = useState({});
@@ -12,6 +28,8 @@ function Admin() {
     const [pages, setPages] = useState([]);
     const [title, setTitle] = useState("");
     const [blocks, setBlocks] = useState([]);
+
+    const [newBlock, setNewBlock] = useState({});
 
     const [buttonText, setButtonText] = useState("Save");
 
@@ -53,7 +71,7 @@ function Admin() {
         }
         setPage(pageOption);
         setTitle(pageOption.title);
-        setBlocks(pageOption.blocks);
+        setBlocks([...pageOption.blocks].sort((a, b) => a.position - b.position));
     }
 
     const update_page = async () => {
@@ -83,7 +101,11 @@ function Admin() {
         setButtonText("Save");
     }
 
-    console.log(schemas);
+    const add_new_block = () => {
+        setBlocks(prev => [...prev, structuredClone(schemas[newBlock])]);
+        console.log(schemas[newBlock]);
+    }
+
     return(
         <div className="page">
             <div className="admin-page-selector">
@@ -103,10 +125,34 @@ function Admin() {
             <>
             <div className="page-modifier-container">
                 <input type="text" value={title} onChange={e => setTitle(e.target.value)}></input>
-                {blocks.map((block, index) => {
-                    return(<DocumentEditor key={index} document={block} setDocument={(key, value) => setBlocks(prev => prev.map((b, i) => (i === index ? { ...b, [key]: value } : b)))} schema={schemas[block.type]}></DocumentEditor>)
-                })}
+                {blocks.map((block, index) => (
+                    <DocumentEditor
+                        key={block._id ?? index}
+                        document={block}
+                        setDocument={(key, value) =>
+                        setBlocks(prev => prev.map((b, i) => (i === index ? { ...b, [key]: value } : b)))
+                        }
+                        schema={schemas[block.type]}
+                        schema_root={schemas}
+                        on_trash={() => setBlocks(prev => prev.filter((_, i) => i !== index))}
+                    />
+                    ))}
             </div>
+
+            <select
+                value={newBlock ?? ""}
+                onChange={(e) => setNewBlock(e.target.value)}
+                >
+                <option value="" disabled>
+                    Select a block...
+                </option>
+                {Object.entries(BLOCK_NAMES).map(([key, name]) => (
+                    <option key={key} value={key}>
+                    {name}
+                    </option>
+                ))}
+            </select>
+            <button className="document-editor-row-button" onClick={() => add_new_block()}>+ Add New Block</button>
 
             <button className="admin-save-button" disabled={buttonText === "Loading..."} onClick={() => admin_save_button_pressed()}>{buttonText}</button>
             </>

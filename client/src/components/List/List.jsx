@@ -5,9 +5,9 @@ function List({ content, inverted = false }) {
     return (
         <>
             <div className="list">
-                <h2>{content.title}</h2>
+                <h2>{content?.title}</h2>
                 <ul>
-                    {content.items.map((item) => {
+                    {content?.items.map((item) => {
                         return(
                         <li>
                             {/* add item icon here */}

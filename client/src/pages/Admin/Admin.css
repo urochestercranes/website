@@ -1,4 +1,9 @@
-
+.admin-heading-row{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
 
 .admin-page-selector {
   display: flex;
@@ -40,10 +45,6 @@
 .page-option.selected h3 {
   color: #fff;
 }
-
-/* --------------------------------------------------------------------------
-   Page editing area
-   -------------------------------------------------------------------------- */
 
 .page-modifier-container {
   display: flex;
@@ -270,8 +271,16 @@ button {
   font: inherit;
 }
 
+.remove-self-button {
+    position: absolute;
+    top: 10;
+    right: 10;
+    color: black;
+
+}
+
 /* "+ Add ..." buttons */
-.document-editor-row > button {
+.document-editor-row > button, .document-editor-row-button {
   align-self: flex-start;
   margin-top: 4px;
   padding: 8px 14px;

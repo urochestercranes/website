@@ -7,6 +7,7 @@ import Navbar from "./components/Navbar/Nav"
 import Footer from "./components/Footer/Footer"
 import Loading from "./components/Loading/Loading"
 import LoginPage from "./pages/Admin/LoginPage"
+import NotFound from "./pages/NotFound"
 import './App.css'
 
 function RequireAdmin({ children }) {
@@ -83,6 +84,7 @@ function App() {
           )}
           <Route path="/login" element={<LoginPage></LoginPage>}/>
           <Route path="/admin" element={<RequireAdmin><Admin/></RequireAdmin>}/>
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer content={footer}/>
       </BrowserRouter>

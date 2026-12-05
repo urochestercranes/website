@@ -24,29 +24,52 @@ const HIDDEN_KEYS = ["_id", "type"];
 const isPlainObject = (value) =>
   value !== null && typeof value === "object" && !Array.isArray(value);
 
-const cloneTemplate = (template) =>
+const cloneTemplate = (template) => 
   template === undefined ? null : structuredClone(template);
 
-function DocumentEditor({ document, setDocument, title , schema}) {
-  if (!isPlainObject(document)) return null;
+function DocumentEditor({ document, setDocument, title , schema, schema_root, on_trash}) {
+    const [selectedBlock, setSelectedBlock] = useState(null);
+    if (!isPlainObject(document)) return null;
 
-  const heading = title || BLOCK_NAMES[document.type];
+    const heading = title || BLOCK_NAMES[document.type];
 
   return (
     <div className="document-editor-container">
-      {heading && <h4>{heading}</h4>}
+        <div className='admin-heading-row'>
+        
+            {heading && <h3>{heading}</h3>}
+
+            {on_trash && <FaTrash onClick={on_trash}/>}
+
+        </div>
 
       {Object.keys(document).map((key) => {
         if (HIDDEN_KEYS.includes(key)) return null;
-
         const value = document[key];
         const label = key;
 
         if (Array.isArray(value)) {
             const itemSchema = schema?.[key]?.[0];
+            
+
+            const isBlocksArray = key === "blocks";
+
             const addItem = () => {
-                const newItem = cloneTemplate(itemSchema);
-                if (newItem === null) return; // no schema -> can't know what to add
+                let newItem;
+
+                if (isBlocksArray) {
+                    if (!selectedBlock) return;                     // nothing chosen yet
+                    const template = schema_root?.[selectedBlock];  // e.g. schema_root["hero"]
+                    if (!template) {
+                    console.warn("No schema for block type:", selectedBlock, schema_root);
+                    return;
+                    }
+                    newItem = cloneTemplate(template);
+                } else {
+                    newItem = cloneTemplate(schema?.[key]?.[0]);
+                }
+
+                if (newItem === null) return;
                 setDocument(key, [...value, newItem]);
             };
 
@@ -88,6 +111,9 @@ function DocumentEditor({ document, setDocument, title , schema}) {
                   const dropdownTitle =
                     item.name || item.title || `Item ${index + 1}`;
 
+                    const childSchema = isBlocksArray
+                        ? schema_root?.[item.type]   // schema for this block's own type
+                        : itemSchema;
                   return (
                     <ArrayItemDropdown
                       key={item._id || index}
@@ -101,7 +127,8 @@ function DocumentEditor({ document, setDocument, title , schema}) {
                           newArr[index] = { ...item, [k]: v };
                           setDocument(key, newArr);
                         }}
-                        schema={itemSchema}
+                        schema_root = {schema_root}
+                        schema={childSchema}
                       />
                     </ArrayItemDropdown>
                   );
@@ -109,8 +136,27 @@ function DocumentEditor({ document, setDocument, title , schema}) {
 
                 return null;
               })}
-              
-                <button type="button" onClick={() => addItem()}>+ Add {label}</button>
+                
+                {isBlocksArray && (
+                    <select
+                        value={selectedBlock ?? ""}
+                        onChange={(e) => setSelectedBlock(e.target.value)}
+                    >
+                        <option value="" disabled>Select a block...</option>
+                        {Object.entries(BLOCK_NAMES).map(([blockKey, name]) => (
+                        <option key={blockKey} value={blockKey}>{name}</option>
+                        ))}
+                    </select>
+                    )}
+
+                    <button
+                    type="button"
+                    disabled={isBlocksArray && !selectedBlock}
+                    onClick={addItem}
+                    >
+                    + Add {label}
+                    </button>
+
             </div>
           );
         }
@@ -123,6 +169,7 @@ function DocumentEditor({ document, setDocument, title , schema}) {
               document={value}
               setDocument={(k, v) => setDocument(key, { ...value, [k]: v })}
               schema={schema?.[key]}
+              schema_root = {schema_root}
             />
           );
         }
