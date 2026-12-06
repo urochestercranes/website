@@ -15,6 +15,7 @@ function Content({content}) {
             <div className="text-container">
                 <h2>{content.title}</h2>
                 <p>{content.content}</p>
+                {content.link && <a href={content?.link} target="_blank" rel="noreferrer">{content.link}</a>}
             </div>
             {imageElement}
         </div>

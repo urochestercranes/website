@@ -9,7 +9,7 @@ export default async (req) => {
   const ok = await bcrypt.compare(password ?? '', process.env.ADMIN_PASSWORD_HASH);
   if (!ok) return Response.json({ error: 'Invalid password' }, { status: 401 });
 
-  const token = jwt.sign({ role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '8h' });
+  const token = jwt.sign({ role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '1h' });
   return new Response(JSON.stringify({ ok: true }), {
     status: 200,
     headers: {

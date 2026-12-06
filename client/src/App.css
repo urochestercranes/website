@@ -1,0 +1,18 @@
+.two-column {
+    display: flex;
+    flex-direction: row;
+    flex: 1 1 0;
+}
+
+.column-main {
+    flex: 5;
+}
+
+.column-main-2{
+    flex: 0;
+    overflow: hidden;
+}
+
+.column-main-2.expanded{
+    flex: 1;
+}

@@ -1,10 +1,15 @@
 import { NavLink } from "react-router-dom";
-import { useState, useEffect } from "react"
+import { useState, useEffect , useNavigate} from "react"
+
+import { RxHamburgerMenu } from "react-icons/rx";
+
+
 
 import "./Nav.css";
 
-function Navbar() {
+function Navbar({pages}) {
   // scroll functionality, changes height and transparency when scrolling to match background 
+
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -18,6 +23,8 @@ function Navbar() {
   });
   
   return (
+    <>
+    {pages &&
     <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
       <h1 className="logo">
         <NavLink to="/"> {/* link logo to homepage */}
@@ -27,23 +34,15 @@ function Navbar() {
       </h1>
 
       <ul className={`nav-links`}>
-        <li>
-          <NavLink to="/about">About</NavLink>
-        </li>
-        <li>
-          <NavLink to="/events-and-photos">Events and Photos</NavLink>
-        </li>
-        <li>
-          <NavLink to="/b4c">Bald for a Cause</NavLink>
-        </li>
-        <li>
-          <NavLink to="/currentupdates">Current Updates</NavLink>
-        </li>
-        <li>
-          <NavLink to="/resources">Resources</NavLink>
-        </li>
+        {pages.map((page, index) => {
+          return (
+            <NavLink to={page.path} key={index} onClick={() => setActive(page.title)}>{page.title}</NavLink>
+          )
+        })}
       </ul>
     </nav>
+    }
+    </>
   );
 }
 

@@ -27,9 +27,8 @@ function RequireAdmin({ children }) {
 function App() {
   const [pages, setPages] = useState([]);
   const [footer, setFooter] = useState({})
-    const [loading, setLoading] = useState(2);
-    const [error, setError] = useState(null);
-
+  const [loading, setLoading] = useState(2);
+  const [error, setError] = useState(null);
 
     useEffect(() => {
         async function fetchPages() {
@@ -72,21 +71,20 @@ function App() {
     if (loading > 0) return <Loading/>;
     if (error) return <p>Error: {error}</p>;
 
-
   return (
     <>
       <BrowserRouter>
-        <Navbar role="navigation"/>
-        <Routes>
-          {pages.map((page) => {
-              return <Route path={page.path} element={<Page page={page}/>}></Route>
-            }
-          )}
-          <Route path="/login" element={<LoginPage></LoginPage>}/>
-          <Route path="/admin" element={<RequireAdmin><Admin/></RequireAdmin>}/>
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        <Footer content={footer}/>
+            <Navbar role="navigation" pages={pages}/>
+            <Routes>
+              {pages.map((page) => {
+                  return <Route path={page.path} element={<Page page={page}/>}></Route>
+                }
+              )}
+              <Route path="/login" element={<LoginPage></LoginPage>}/>
+              <Route path="/admin" element={<RequireAdmin><Admin/></RequireAdmin>}/>
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            <Footer content={footer}/>
       </BrowserRouter>
     </>
   )
