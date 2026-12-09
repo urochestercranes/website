@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "Bogart";
+  src: url("/bogart/Bogart-Semibold-Trial.ttf") format("truetype");
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-002F, U+003A-007E, U+00A0-024F;
+}
+
+@font-face {
+  font-family: "Bogart";
+  src: local("Arvo"), serif;
+  unicode-range: U+0030-0039;
+}
+
+
+
 :root {
   height: 100%;
   margin: 0;
@@ -9,6 +25,12 @@
   --cranes-winter-cream: #FFF1E1;
   --cranes-mauve: #bd7e89;
   --cream-contrast: #e4eefc;
+  --cranes-dusty-teal: #759690;
+
+
+  --surface: #095557;
+  --surface-text: #FFF1E1;
+  --surface-accent: #bd7e89;
 
   --admin-radius: 8px;
   --admin-border: 1px solid rgba(0, 0, 0, 0.15);
@@ -18,6 +40,11 @@
   background: var(--cranes-winter-cream);
   color: black;
 }
+
+h1, h2 {
+  font-family: "Bogart";
+}
+
 
 body {
   margin: 0;
@@ -33,5 +60,5 @@ section {
 
 a{
   text-decoration: none;
-  color: black;
+  color: var(--cranes-winter-cream);
 }

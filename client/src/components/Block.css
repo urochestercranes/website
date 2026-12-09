@@ -1,3 +1,10 @@
 .block{
+    margin-bottom:0rem;
+}
+
+.block.line {
+    margin-top: 3rem;
     margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--cranes-mauve);
 }

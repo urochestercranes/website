@@ -5,7 +5,8 @@
 
 .resource {
     width: 100%;
-    background-color: var(--cream-contrast);
+    background-color: var(--surface);
+    color: var(--surface-text);
     border-radius: 16px;
     cursor: pointer;
     padding: 10px;

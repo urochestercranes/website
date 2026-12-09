@@ -14,7 +14,7 @@ export default async (req) => {
     status: 200,
     headers: {
       'Content-Type': 'application/json',
-      'Set-Cookie': `token=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${8 * 3600}`,
+      'Set-Cookie': `token=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${1 * 3600}`,
     },
   });
 };

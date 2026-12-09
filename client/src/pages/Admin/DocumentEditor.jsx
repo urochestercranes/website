@@ -39,7 +39,7 @@ function DocumentEditor({ document, setDocument, title , schema, schema_root, on
         
             {heading && <h3>{heading}</h3>}
 
-            {on_trash && <FaTrash onClick={on_trash}/>}
+            {on_trash && <FaTrash className="trash-button" onClick={on_trash}/>}
 
         </div>
 
@@ -102,7 +102,7 @@ function DocumentEditor({ document, setDocument, title , schema, schema_root, on
                           setDocument(key, newArr);
                         }}
                       />
-                      <FaTrash onClick={removeItem} />
+                      <FaTrash className="trash-button" onClick={removeItem} />
                     </div>
                   );
                 }
@@ -259,6 +259,7 @@ function ArrayItemDropdown({ title, children, onTrash }) {
             e.stopPropagation();
             onTrash();
           }}
+          className="trash-button"
         />
       </div>
 

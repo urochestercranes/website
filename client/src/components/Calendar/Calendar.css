@@ -18,12 +18,13 @@
     width: 100%;
     justify-content: center;
     align-items: center;
-    background-color: var(--cranes-classic-bronze);
+    background-color: var(--cranes-dusty-teal);
     color: var(--cranes-subtle-white);
     justify-self: end;
-    font-size: 110%;
+    font-size: 100%;
     font-weight: bold;
     cursor: pointer;
+    padding: 2px;
 }
 
 body.no-scroll {
@@ -49,14 +50,14 @@ body.no-scroll {
 }
 
 .popup-content {
-  background: var(--cranes-winter-cream);
+  background: var(--surface);
   padding: 2rem;
   max-width: 400px;
   width: 90%;
   border-radius: 8px;
   position: relative;
   text-align: center;
-  color: black;
+  color: var(--surface-text);
   transform: scale(0.9);
   opacity: 0;
   transition: transform 300ms ease, opacity 300ms ease;

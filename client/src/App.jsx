@@ -84,7 +84,7 @@ function App() {
               <Route path="/admin" element={<RequireAdmin><Admin/></RequireAdmin>}/>
               <Route path="*" element={<NotFound />} />
             </Routes>
-            <Footer content={footer}/>
+            <Footer content={footer.footer}/>
       </BrowserRouter>
     </>
   )

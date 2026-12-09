@@ -14,11 +14,11 @@ import Calendar from "./Calendar/Calendar";
 import Blog from "./Blog/Blog";
 import Resources from "./Resources/Resources";
 
-function Block({type, content}) {
+function Block({type, content, line = true}) {
     let element = <></>;
     switch (type) {
         case "hero" :
-            element = <Hero content={content}/>;
+            return <Hero content={content}/>;
             break;
         case "grid" :
             element = <Grid content={content}/>;
@@ -61,7 +61,7 @@ function Block({type, content}) {
     }
 
     return (
-        <div className="block">
+        <div className={line ? "block line" : "block"}>
             {element}
         </div>
     );

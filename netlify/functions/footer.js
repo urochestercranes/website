@@ -37,11 +37,9 @@ exports.handler = async (event) => {
         }
 
         if (method === "PATCH") {
-            const id = event.queryStringParameters?.id;
-            if (!id) return sendJson(400, { error: "Missing ID query parameter" });
             const body = event.body ? JSON.parse(event.body) : {};
             const result = await collection().updateOne(
-                { _id: new ObjectId(id) },
+                {},
                 { $set: body }
             );
             return sendJson(200, result);

@@ -26,6 +26,7 @@ function Admin() {
 
     const [page, setPage] = useState(null);
     const [pages, setPages] = useState([]);
+    const [footer, setFooter] = useState({});
     const [title, setTitle] = useState("");
     const [blocks, setBlocks] = useState([]);
 
@@ -47,6 +48,19 @@ function Admin() {
         }
     }
 
+    async function fetch_footer() {
+        try {
+            const res = await fetch("/.netlify/functions/footer");
+            if (!res.ok) {
+                throw new Error(`Reqest failed: ${res.status}`);
+            }
+            const data = await res.json();
+            setFooter(data);
+        } catch (err) {
+            console.log(err);
+        }
+    }
+
     async function fetch_schemas() {
         try {
             const res = await fetch('/.netlify/functions/schema');
@@ -61,6 +75,7 @@ function Admin() {
     }
     useEffect(() => {
         fetch_pages();
+        fetch_footer();
         fetch_schemas();
     }, []);
 
@@ -94,9 +109,29 @@ function Admin() {
         }
     }
 
+    const update_footer = async () => {
+        try {
+           const res = await fetch(`/.netlify/functions/footer`, {
+                method: "PATCH",
+                headers:{
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    footer
+                }),
+            });
+            if (!res.ok) {
+                throw new Error(`Request failed: ${res.status}`);
+            }
+        } catch (err) {
+            console.log(err);
+        }
+    }
+
     const admin_save_button_pressed = async () => {
         setButtonText("Loading...");
         await update_page();
+        await update_footer();
         await fetch_pages();
         setButtonText("Save");
     }
@@ -137,6 +172,22 @@ function Admin() {
                         on_trash={() => setBlocks(prev => prev.filter((_, i) => i !== index))}
                     />
                     ))}
+            </div>
+
+            <br/>
+            <br/>
+            <div className="page-modifier-container">
+                <h2 className="">Footer</h2>
+                    <DocumentEditor
+                        key={footer._id ?? -1}
+                        document={footer}
+                        setDocument={(key, value) =>
+                            setFooter(prev => ({ ...prev, [key]: value }))
+                        }
+                        schema={null}
+                        schema_root={null}
+                        on_trash={null}
+                    />
             </div>
 
             <select

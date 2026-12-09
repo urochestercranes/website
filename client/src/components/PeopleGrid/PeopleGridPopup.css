@@ -21,14 +21,14 @@ body.no-scroll {
 }
 
 .popup-content {
-  background: var(--cranes-winter-cream);
+  background: var(--surface);
   padding: 2rem;
   max-width: 400px;
   width: 90%;
   border-radius: 8px;
   position: relative;
   text-align: center;
-  color: black;
+  color: var(--surface-text);
   transform: scale(0.9);
   opacity: 0;
   transition: transform 300ms ease, opacity 300ms ease;
@@ -47,7 +47,7 @@ body.no-scroll {
   border: none;
   font-size: 1.2rem;
   cursor: pointer;
-  color: black;
+  color: var(--surface-text);
 }
 
 .popup-image {

@@ -8,22 +8,68 @@
     justify-content: center;
     margin-top: 0px;
     padding-top: 0px;
+    margin-left: -15rem;
+    margin-right: -15rem;
+}
+
+.hero-normal-margin {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+}
+
+.hero-overlay {
+  height: 100%;
+  width: 100%;
+  background:linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, .2) 90%,
+      rgba(36, 36, 36, .9) 100%
+    );
+    display: flex;
+    align-items: center;
+  justify-content: center;
 }
 
 .hero-content {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  max-width: 1400px;
+  padding: 20px;
+  padding-top: 0px;
+  margin-top: -5rem;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+  color: var(--cranes-subtle-white);
+}
+
+.hero-content-normal-margin {
+  margin-left: auto;
+  margin-right: auto;
   text-align: center;
   max-width: 1400px;
   padding: 20px;
   padding-top: 0px;
   opacity: 1;
-  border-bottom: 1px solid var(--cranes-mauve);
+  transition: opacity 0.3s ease-in-out;
+  color: var(--cranes-subtle-white);
 }
 
-.hero-content h1 {
+.hero-content.fade-in{
+  opacity:1;
+}
+
+.hero-content h1, .hero-content-normal-margin h1 {
   font-size: 4rem;
 }
 
-.hero-content h2 {
+.hero-content h2 .hero-content-normal-margin h2{
   font-size: 2rem;
 }
 

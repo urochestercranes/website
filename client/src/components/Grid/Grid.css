@@ -1,13 +1,20 @@
 .grid-main {
     display: grid;
-    align-items: center;
+    align-items: stretch;
+    justify-items: stretch;
     justify-content: center;
     gap: 2rem;
     margin: 0;
+    grid-auto-rows: 1fr;
 }
 
-.grid-item {
-    max-height: 350px;
-    align-items: center;
+.grid-item:not(:has(.grid)) {
     border-radius: 20px;
+    background-color: var(--surface);
+    color: var(--surface-text);
+    padding: 20px;
+}
+
+.grid-item a {
+    color: var(--surface-text);
 }

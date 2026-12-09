@@ -21,7 +21,7 @@
   right: 0;
   top: 50%;
   height: 4px;
-  background: var(--cranes-blue-chill);
+  background: var(--surface-accent);
   transform: translateY(-50%);
 }
 
@@ -38,8 +38,8 @@
   top: 50%;
   width: 16px;
   height: 16px;
-  background: var(--cranes-winter-cream);
-  border: 3px solid var(--cranes-mauve);
+  background: var(--surface-text);
+  border: 3px solid var(--surface);
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
@@ -51,8 +51,8 @@
   width: 90%;
   max-width: 160px;
   padding: 12px 14px;
-  background: var(--cranes-mauve);
-  color: var(--cranes-winter-cream);
+  background: var(--surface);
+  color: var(--surface-text);
   border-radius: 8px;
   text-align: center;
   transform: translateX(-50%);
@@ -81,7 +81,7 @@
   left: 50%;
   width: 2px;
   height: 20px;
-  background: var(--cranes-mauve);
+  background: var(--surface);
   transform: translateX(-50%);
 }
 

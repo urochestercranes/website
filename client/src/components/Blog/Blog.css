@@ -1,7 +1,8 @@
 .blog-post {
     width: 100%;
     border-radius: 16px;
-    background-color: var(--cream-contrast);
+    background-color: var(--surface);
+    color: var(--surface-text);
     display: flex;
     flex-direction: row;
     gap: 1rem;
@@ -27,7 +28,8 @@
 .blog-post-no-img{
     width: 100%;
     border-radius: 16px;
-    background-color: var(--cream-contrast);
+    background-color: var(--surface);
+    color: var(--surface-text);
     display: flex;
     flex-direction: column;
     align-items: start;

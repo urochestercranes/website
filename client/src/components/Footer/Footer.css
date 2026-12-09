@@ -4,8 +4,8 @@
     justify-content: space-between;
     align-items: flex-end;
     padding: 20px;
-    background-color: var(--cranes-mauve);
-    color: var(--cranes-winter-cream);
+    background-color: var(--surface);
+    color: var(--surface-text);
     margin-top: 5rem;
 }
 
@@ -17,12 +17,23 @@
     position: relative;     
 }
 
+.footer-row {
+  display: flex;
+  flex-direction: row;
+  margin: 0.5rem;
+  gap: .3rem;
+  color: var(--surface-text);
+  text-decoration: underline;
+}
+
+.footer-row a {
+  color: var(--surface-text);
+}
 .main-text {
     flex: 1;                 
     display: flex;
     align-items: center;     
     justify-content: center;
-    text-align: center;
     font-size: 1.5rem;
     flex-direction: column;
     gap: .3rem;
