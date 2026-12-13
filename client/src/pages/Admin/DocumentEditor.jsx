@@ -58,8 +58,8 @@ function DocumentEditor({ document, setDocument, title , schema, schema_root, on
                 let newItem;
 
                 if (isBlocksArray) {
-                    if (!selectedBlock) return;                     // nothing chosen yet
-                    const template = schema_root?.[selectedBlock];  // e.g. schema_root["hero"]
+                    if (!selectedBlock) return;                    
+                    const template = schema_root?.[selectedBlock];
                     if (!template) {
                     console.warn("No schema for block type:", selectedBlock, schema_root);
                     return;
