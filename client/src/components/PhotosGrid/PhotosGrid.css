@@ -55,3 +55,11 @@
     margin: 0;
 }
 
+@media (max-width: 768px) {
+    .photos-grid-header-sub-row {
+        display: none;
+    }
+    .photos-grid-header-row {
+        justify-content: center;
+    }
+}

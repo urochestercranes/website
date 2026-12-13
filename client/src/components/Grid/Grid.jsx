@@ -7,9 +7,7 @@ function Grid({ content }) {
     return (
         <section className="grid">
             <h2>{content?.title}</h2>
-            <div className="grid-main" style={{
-                    gridTemplateColumns: `repeat(${content.columns}, 1fr)`
-                }}>
+            <div className="grid-main" style={{ "--columns": content.columns }}>
 
                 {blocks.map((block) =>{
                     return (

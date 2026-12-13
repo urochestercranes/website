@@ -6,6 +6,7 @@
     gap: 2rem;
     margin: 0;
     grid-auto-rows: 1fr;
+    grid-template-columns: var(--columns);
 }
 
 .grid-item:not(:has(.grid)) {
@@ -15,6 +16,17 @@
     padding: 20px;
 }
 
+.grid-item:not(:has(.grid)) a{
+    color: var(--surface-text) !important;
+}
+
 .grid-item a {
     color: var(--surface-text);
+}
+
+@media(max-width : 768px) {
+    .grid-main {
+        grid-template-columns: 1fr !important;
+        grid-auto-rows: auto;
+    }
 }

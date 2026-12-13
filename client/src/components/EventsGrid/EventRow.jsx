@@ -13,6 +13,8 @@ function EventRow({content, columns}) {
         setExpanded(index);
     }
 
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
     return (
         <div className="event-row">
             {content.map((item, index) => {
@@ -24,7 +26,7 @@ function EventRow({content, columns}) {
                     expandedState = "expanded";
                 }
                 else {
-                    expandedState = "collapsed"
+                    expandedState = isMobile ? "" : "collapsed";
                 }
                 return (
                     <>

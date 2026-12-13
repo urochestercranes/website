@@ -2,7 +2,7 @@
     display: grid;
     gap: 0px;
     border: 2px solid var(--cranes-dark-grey);
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
 .calendar-day{
@@ -11,6 +11,8 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-width: 0;
+    overflow: hidden;
 }
 
 .calendar-day-event{
@@ -22,9 +24,10 @@
     color: var(--cranes-subtle-white);
     justify-self: end;
     font-size: 100%;
-    font-weight: bold;
     cursor: pointer;
     padding: 2px;
+    box-sizing: border-box;
+    text-overflow: ellipsis;
 }
 
 body.no-scroll {
@@ -77,4 +80,13 @@ body.no-scroll {
   font-size: 1.2rem;
   cursor: pointer;
   color: black;
+}
+
+@media(max-width: 768px) {
+  .calendar-day-event {
+    font-size: 60%;
+  }
+  .calendar-day {
+    height: 60px;
+  }
 }

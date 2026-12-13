@@ -1,8 +1,6 @@
 import "./SlidingGallery.css"
 import { useState, useRef } from "react"
 
-const IMAGE_WIDTH = 750
-const OFFSET = 0.5
 
 function SlidingGallery({ content }) {
     const images = content.items
@@ -56,7 +54,7 @@ function SlidingGallery({ content }) {
                         ref={trackRef}
                         onTransitionEnd={handleTransitionEnd}
                         style={{
-                            transform: `translateX(-${(currentIndex + OFFSET) * IMAGE_WIDTH}px)`,
+                            transform: `translateX(calc(-1 * (${currentIndex} + var(--offset)) * var(--image-width)))`,
                             transition: animate ? "transform 0.5s ease" : "none",
                         }}
                     >

@@ -77,3 +77,28 @@
     color:black;
     border: 0px;
 }
+
+.gallery-block {
+  --image-width: 750px;
+  --offset: 0.5;
+}
+
+.track img {
+  width: var(--image-width);
+}
+
+@media (max-width: 768px) {
+  .gallery-block {
+    --image-width: 100vw;
+    --offset: 0;
+    margin: 2rem 0;
+  }
+
+  .viewport {
+    height: auto;
+  }
+
+  .gallery-button-row {
+    margin: 1rem 1.5rem;
+  }
+}

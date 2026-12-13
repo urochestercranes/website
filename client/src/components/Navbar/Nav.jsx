@@ -3,14 +3,23 @@ import { useState, useEffect , useNavigate} from "react"
 
 import { RxHamburgerMenu } from "react-icons/rx";
 
-
-
 import "./Nav.css";
 
 function Navbar({pages}) {
-  // scroll functionality, changes height and transparency when scrolling to match background 
-
   const [scrolled, setScrolled] = useState(false);
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.classList.add("nav-open");
+    } else {
+      document.body.classList.remove("nav-open");
+    }
+
+    return () => {
+      document.body.classList.remove("nav-open");
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,6 +30,10 @@ function Navbar({pages}) {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   });
+
+  const scrollToTop = () => {
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
   
   return (
     <>
@@ -29,14 +42,18 @@ function Navbar({pages}) {
       <h1 className="logo">
         <NavLink to="/"> {/* link logo to homepage */}
           <img src="/craneslogo_circle.png"></img>
-          CRANES
+          <div className="logo-text">CRANES</div>
         </NavLink>
       </h1>
 
-      <ul className={`nav-links`}>
+      <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+        ☰
+      </button>
+
+      <ul className={`nav-links ${menuOpen ? "open" : ""}`}>
         {pages.map((page, index) => {
           return (
-            <NavLink to={page.path} key={index} onClick={() => setActive(page.title)}>{page.title}</NavLink>
+            <NavLink to={page.path} key={index} onClick={() => {setMenuOpen(!menuOpen); scrollToTop();}}>{page.title}</NavLink>
           )
         })}
 

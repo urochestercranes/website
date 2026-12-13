@@ -67,3 +67,19 @@
 }
 
 
+@media (max-width: 768px) {
+    .people-grid-header-sub-row {
+        display: none;
+    }
+    .people-grid-header-row {
+        justify-content: center;
+    }
+
+    .people-grid-item {
+        gap: 0.3rem;
+    }
+
+    .people-grid {
+        gap: 2rem;
+    }
+}

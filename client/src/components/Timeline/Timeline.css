@@ -98,3 +98,65 @@
 .item.bottom .item-card::after {
   bottom: 100%;
 }
+
+
+@media (max-width: 768px) {
+  .timeline {
+    flex-direction: column;
+    padding: 20px 0 20px 30px;
+  }
+
+  .timeline::before {
+    left: 10px;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    height: auto;
+    transform: none;
+  }
+
+  .item {
+    flex: none;
+    padding: 12px 0;
+  }
+
+  .item::after {
+    left: -20px;
+    top: 24px;
+    transform: translate(-50%, -50%);
+  }
+
+  .item-card,
+  .item.top .item-card,
+  .item.bottom .item-card {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: auto;
+    max-width: none;
+    height: auto;
+    text-align: left;
+  }
+
+  .item-card::after {
+    display: none;
+  }
+
+  .item-card.expanded,
+  .item-card.collapsed {
+    width: auto;
+    max-width: none;
+  }
+
+  .item-card.expanded {
+    height: auto;
+  }
+
+  .item-card.collapsed {
+    height: 50px;
+    overflow: hidden;
+  }
+}

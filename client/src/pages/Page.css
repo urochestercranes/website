@@ -3,3 +3,10 @@
     margin-left: 15rem;
     margin-right: 15rem;
 }
+
+@media (max-width: 768px) {
+    .page {
+        margin-right: 2rem;
+        margin-left: 2rem;
+    }
+}
