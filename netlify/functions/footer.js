@@ -1,6 +1,6 @@
 const { ObjectId } = require('mongodb');
 
-const { getClientPromise } = require('./lib/mongo');
+const { getClientPromise } = require('./mongo');
 
 const sendJson = (statusCode, body) => ({
     statusCode,
