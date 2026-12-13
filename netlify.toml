@@ -1,6 +1,6 @@
 [build]
   base = "client"
-  publish = "dist"
+  publish = "src"
 
 [functions]
   directory = "../netlify/functions"
