@@ -40,7 +40,7 @@ exports.handler = async (event) => {
             const body = event.body ? JSON.parse(event.body) : {};
             const result = await collection().updateOne(
                 {},
-                { $set: body }
+                { $set: body.footer }
             );
             return sendJson(200, result);
         }

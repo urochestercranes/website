@@ -16,7 +16,7 @@ function Hero({ content }) {
   const height = Math.max(30, content.bgImgHeight);
   if (content.bgImgURL) {
     return (
-    <section className="hero" style={{ backgroundImage: `url(${content.bgImgURL})`, height: `${height}vh`}}>
+    <section className="hero" style={{ backgroundImage: `url(${content.bgImgURL})`, height: `${height}vh`, color: content.textColor}}>
       <div className="hero-overlay">
         <div className={`hero-content ${fadeIn ? "fade-in" : ""}`}>
             <h1>{ content.title }</h1>
@@ -28,9 +28,10 @@ function Hero({ content }) {
   );
 }
 
+  const color = content.textColor ? content.textColor : "#FFF1E1";
   return (
     <section className="hero-normal-margin">
-        <div className={`hero-content-normal-margin`}>
+        <div className={`hero-content-normal-margin`} style={{ color: content.textColor }}>
             <h1><i>{ content.title }</i></h1>
             <h2>{ content.subtitle }</h2>
             <p>{ content.info }</p>

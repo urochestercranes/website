@@ -1,24 +1,64 @@
 import "./Footer.css"
+import { useState, useRef, useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import {FaInstagram, FaFacebook, FaLinkedin, FaYoutube, FaEnvelope} from "react-icons/fa";
 import { SiLinktree } from "react-icons/si";
 
 function Footer({content}) {
+    const [buttonText, setButtonText] = useState("Submit");
+    const [email, setEmail] = useState("");
 
+    const timerRef = useRef(null);
+
+    useEffect(() => {
+        return () => clearTimeout(timerRef.current);
+    }, []);
+
+
+    const on_submit_button_clicked = async (e) => {
+        e.preventDefault();
+        setButtonText("Loading");
+        try {
+            const res = await fetch('/.netlify/functions/add-to-sheet', {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ 
+                value: email,
+                timestamp: new Date()
+            }),
+
+            });
+            if (!res.ok) {
+                throw new Error(`Request failed: ${res.status}`);
+            }
+            const data = await res.json();
+            setEmail("");
+            setButtonText("Success!");
+        } catch (err) {
+            console.log(err);
+            setButtonText("Error, try again");
+        } finally {
+            timerRef.current = setTimeout(() => setButtonText("Submit"), 3000);
+        }
+    }
     return (
         <footer className="footer">
             <div className="footer-content">
                 <div className= "main-text">
                     <p>Want to get involved?</p>
                     <p>Join our CCC List/Newsletter!</p>
-                    <form className="subscribe-form">
+                    <form className="subscribe-form" onSubmit={on_submit_button_clicked}>
                         <input
                             type="email"
                             placeholder="example@mail.com"
                             aria-label="Email address"
                             required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
                         />
-                        <button type="submit">Subscribe</button>
+                        <button type="submit" disabled={buttonText === "Loading"}>
+                            {buttonText}
+                        </button>
                     </form>
                 </div>
                 <div className="main-text">
@@ -27,7 +67,6 @@ function Footer({content}) {
                             return;
                         }
                         let icon = <></>;
-                        console.log(item.icon)
                         switch (item.icon) {
                             case "facebook":
                                 icon = <FaFacebook />;

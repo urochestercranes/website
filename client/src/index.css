@@ -38,7 +38,7 @@
 
   font-family: "Montserrat", sans-serif;
   background: var(--cranes-winter-cream);
-  color: black;
+  color: var(--cranes-dark-grey);
 }
 
 h1, h2 {

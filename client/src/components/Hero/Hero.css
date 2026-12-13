@@ -6,7 +6,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 0px;
+    margin-top: -4rem;;
     padding-top: 0px;
     margin-left: -15rem;
     margin-right: -15rem;
@@ -39,14 +39,14 @@
 .hero-content {
   margin-left: auto;
   margin-right: auto;
+  margin-top: auto;
+  margin-bottom: auto;
   text-align: center;
   max-width: 1400px;
   padding: 20px;
   padding-top: 0px;
-  margin-top: -5rem;
   opacity: 1;
   transition: opacity 0.3s ease-in-out;
-  color: var(--cranes-subtle-white);
 }
 
 .hero-content-normal-margin {
@@ -67,9 +67,12 @@
 
 .hero-content h1, .hero-content-normal-margin h1 {
   font-size: 4rem;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
 }
 
 .hero-content h2 .hero-content-normal-margin h2{
   font-size: 2rem;
+  font-family: "Montserrat", sans-serif;
 }
 

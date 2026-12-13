@@ -29,7 +29,7 @@ function Navbar({pages}) {
       <h1 className="logo">
         <NavLink to="/"> {/* link logo to homepage */}
           <img src="/craneslogo_circle.png"></img>
-          <i>CRANES</i>
+          CRANES
         </NavLink>
       </h1>
 
@@ -39,6 +39,10 @@ function Navbar({pages}) {
             <NavLink to={page.path} key={index} onClick={() => setActive(page.title)}>{page.title}</NavLink>
           )
         })}
+
+      <a className="nav-links donate-button" href="https://securelb.imodules.com/s/1676/giving19/giving19.aspx?sid=1676&gid=2&pgid=13976&bledit=1&sort=1&appealcode=24C2S+" target ="_blank" rel="noreferrer">
+        Donate
+      </a> 
       </ul>
     </nav>
     }

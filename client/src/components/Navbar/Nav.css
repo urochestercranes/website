@@ -27,13 +27,14 @@
   display: flex;
   margin: 0.3rem 1rem 0.5rem 1rem;
   align-items: center;
+  font-family: "Montserrat", sans-serif;
 }
 
 .logo a {
   display: flex;
   align-items: center;
   font-size: 2.5rem;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--surface-text);
 }
 
@@ -81,4 +82,13 @@
 .nav-links a.active {
   border-bottom: 2px solid var(--surface-accent);
   font-weight: 600;
+}
+
+.donate-button {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  border-radius: 8px;
+  background-color: var(--surface-accent);
+  color: var(--surface-text);
+
 }

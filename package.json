@@ -22,6 +22,7 @@
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "dotenv": "^17.4.2",
+    "googleapis": "^191.0.0",
     "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.6.0",
     "react-icons": "^5.7.0"
