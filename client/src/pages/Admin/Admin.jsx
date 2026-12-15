@@ -110,6 +110,7 @@ function Admin() {
     }
 
     const update_footer = async () => {
+        console.log(footer);
         try {
            const res = await fetch(`/.netlify/functions/footer`, {
                 method: "PATCH",

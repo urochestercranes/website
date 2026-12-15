@@ -38,10 +38,14 @@ exports.handler = async (event) => {
 
         if (method === "PATCH") {
             const body = event.body ? JSON.parse(event.body) : {};
-            const result = await collection().updateOne(
-                {},
-                { $set: body.footer }
-            );
+            const { footer } = body;
+
+            if (!footer || typeof footer !== "object" || Array.isArray(footer)) {
+                return sendJson(400, { error: "footer object required" });
+            }
+            const { _id, id, ...updates } = footer;
+
+            const result = await collection().updateOne({}, { $set: updates });
             return sendJson(200, result);
         }
 

@@ -4,6 +4,7 @@ import "./Grid.css"
 
 function Grid({ content }) {
     const blocks = [...content.blocks].sort((a, b) => a.position - b.position);
+    console.log(content.columns);
     return (
         <section className="grid">
             <h2>{content?.title}</h2>

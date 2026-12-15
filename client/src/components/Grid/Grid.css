@@ -1,12 +1,12 @@
 .grid-main {
     display: grid;
-    align-items: stretch;
+    align-items: start;
     justify-items: stretch;
     justify-content: center;
     gap: 2rem;
     margin: 0;
     grid-auto-rows: 1fr;
-    grid-template-columns: var(--columns);
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));;
 }
 
 .grid-item:not(:has(.grid)) {
@@ -26,7 +26,7 @@
 
 @media(max-width : 768px) {
     .grid-main {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: 1fr;
         grid-auto-rows: auto;
     }
 }
